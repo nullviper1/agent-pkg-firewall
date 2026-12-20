@@ -1,0 +1,68 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
+      - run: python -m pip install --no-deps --no-build-isolation .
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy --strict
+      - run: bandit -q -r pkgwall scripts
+      - run: python -m pytest --cov=pkgwall --cov-fail-under=80 -q
+      - run: python -m scripts.verify
+      - if: runner.os == 'Linux'
+        run: python -m scripts.action_control
+      - if: runner.os == 'Linux'
+        id: allowed
+        uses: ./
+      - if: runner.os == 'Linux'
+        run: |
+          test "${{ steps.allowed.outputs.decision }}" = matches
+          test -s "${{ steps.allowed.outputs.sarif }}"
+          echo '# review changed' >> bundle/requirements.txt
+      - if: runner.os == 'Linux'
+        id: changed
+        uses: ./
+        continue-on-error: true
+      - if: runner.os == 'Linux'
+        run: |
+          test "${{ steps.changed.outcome }}" = failure
+          test "${{ steps.changed.outputs.decision }}" = blocked
+          grep -q 'R2' "${{ steps.changed.outputs.sarif }}"
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      COMPOSE_PROJECT_NAME: pkgwall-check-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
+      - run: docker compose build
+      - run: docker compose run --rm -T --no-deps api pkg-wall init /state/app.db
+      - run: docker compose up -d --no-build --wait --wait-timeout 120
+      - run: python -m scripts.smoke
+      - run: docker run --rm --read-only --network none --cap-drop ALL --tmpfs /tmp:size=32m agent-pkg-firewall:0.1.0 pkg-wall demo
+      - if: always()
+        run: docker compose down -v

@@ -1,0 +1,334 @@
+{
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 5. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 25
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 6. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 25
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 7. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 25
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 8. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 70
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 8. Missing or incomplete evidence"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 70
+          },
+          "ruleId": "R5"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 9. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 25
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 10. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 25
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 11. Lock, artifact or source mismatch"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 11. Withdrawal, report, expiry or replay"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 12. Lock, artifact or source mismatch"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 12. Withdrawal, report, expiry or replay"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 13. Lock, artifact or source mismatch"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 13. Withdrawal, report, expiry or replay"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 14. Lock, artifact or source mismatch"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 14. Withdrawal, report, expiry or replay"
+          },
+          "properties": {
+            "decision": "blocked",
+            "reference": "",
+            "risk": 75
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 15. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 70
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 15. Missing or incomplete evidence"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 70
+          },
+          "ruleId": "R5"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 16. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 70
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 16. Missing or incomplete evidence"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 70
+          },
+          "ruleId": "R5"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 17. Lock, artifact or source mismatch"
+          },
+          "properties": {
+            "decision": "source",
+            "reference": "",
+            "risk": 35
+          },
+          "ruleId": "R2"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 18. Missing or incomplete evidence"
+          },
+          "properties": {
+            "decision": "unresolved",
+            "reference": "",
+            "risk": 45
+          },
+          "ruleId": "R5"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 19. Provenance, age, ownership or lifecycle concern"
+          },
+          "properties": {
+            "decision": "review",
+            "reference": "",
+            "risk": 25
+          },
+          "ruleId": "R3"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 20. Withdrawal, report, expiry or replay"
+          },
+          "properties": {
+            "decision": "snapshot_expired",
+            "reference": "",
+            "risk": 85
+          },
+          "ruleId": "R4"
+        },
+        {
+          "level": "warning",
+          "message": {
+            "text": "Decision 20. Missing or incomplete evidence"
+          },
+          "properties": {
+            "decision": "snapshot_expired",
+            "reference": "",
+            "risk": 85
+          },
+          "ruleId": "R5"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Agent Package Firewall",
+          "rules": [
+            {
+              "id": "R1",
+              "shortDescription": {
+                "text": "Identity, authority or receipt mismatch"
+              }
+            },
+            {
+              "id": "R2",
+              "shortDescription": {
+                "text": "Lock, artifact or source mismatch"
+              }
+            },
+            {
+              "id": "R3",
+              "shortDescription": {
+                "text": "Provenance, age, ownership or lifecycle concern"
+              }
+            },
+            {
+              "id": "R4",
+              "shortDescription": {
+                "text": "Withdrawal, report, expiry or replay"
+              }
+            },
+            {
+              "id": "R5",
+              "shortDescription": {
+                "text": "Missing or incomplete evidence"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

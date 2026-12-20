@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    image: agent-pkg-firewall:0.1.0
+    init: true
+    ports:
+      - "127.0.0.1:${APP_PORT:-8789}:8789"
+    volumes:
+      - state:/state
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,nosuid,nodev,noexec
+    cpus: 2
+    mem_limit: 512m
+    pids_limit: 64
+    restart: unless-stopped
+volumes:
+  state: {}

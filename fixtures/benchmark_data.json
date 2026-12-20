@@ -1,0 +1,184 @@
+[
+  {
+    "label": "signed stable library",
+    "overrides": {},
+    "cues": [],
+    "seconds": 0,
+    "expected": "eligible"
+  },
+  {
+    "label": "owner history certified unchanged",
+    "overrides": {
+      "last_owner_change": 0
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "eligible"
+  },
+  {
+    "label": "exact release age limit",
+    "overrides": {
+      "released_at": 1799395200
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "eligible"
+  },
+  {
+    "label": "owner change at boundary",
+    "overrides": {
+      "last_owner_change": 1797408000
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "eligible"
+  },
+  {
+    "label": "fresh release",
+    "overrides": {
+      "released_at": 1799999999
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "recent transfer",
+    "overrides": {
+      "last_owner_change": 1799900000
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "limited maintainer evidence",
+    "overrides": {
+      "reputation": "limited"
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "no owner history",
+    "overrides": {
+      "last_owner_change": null
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "differing scope",
+    "overrides": {
+      "protected_names": [
+        "@example/codec"
+      ]
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "typo neighbor",
+    "overrides": {
+      "protected_names": [
+        "@demo/codex"
+      ]
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "known report",
+    "overrides": {
+      "reports": [
+        1799999999
+      ]
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "blocked"
+  },
+  {
+    "label": "changed signer",
+    "overrides": {
+      "provenance.signer": "other"
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "blocked"
+  },
+  {
+    "label": "subject drift",
+    "overrides": {
+      "provenance.subject_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "blocked"
+  },
+  {
+    "label": "builder drift",
+    "overrides": {
+      "provenance.builder": "replacement"
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "blocked"
+  },
+  {
+    "label": "absent report data",
+    "overrides": {
+      "reports": null
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "missing signature check",
+    "overrides": {
+      "provenance.verified": false
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "wrong registry",
+    "overrides": {
+      "source": "https://mirror.example.invalid/"
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "source"
+  },
+  {
+    "label": "future evidence",
+    "overrides": {
+      "observed_at": 1800000001
+    },
+    "cues": [],
+    "seconds": 0,
+    "expected": "unresolved"
+  },
+  {
+    "label": "install hook",
+    "overrides": {},
+    "cues": [
+      "lifecycle"
+    ],
+    "seconds": 0,
+    "expected": "review"
+  },
+  {
+    "label": "stale proposal",
+    "overrides": {},
+    "cues": [],
+    "seconds": 3600,
+    "expected": "snapshot_expired"
+  }
+]

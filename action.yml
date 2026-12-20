@@ -1,0 +1,87 @@
+name: Agent Package Firewall
+description: Compare a local dependency bundle with a signed approval on Ubuntu
+outputs:
+  decision:
+    description: Either matches or blocked
+    value: ${{ steps.check.outputs.decision }}
+  sarif:
+    description: Absolute runner-local SARIF path when the checker produced a report
+    value: ${{ steps.check.outputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - name: Verify the signed package approval
+      id: check
+      shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+      env:
+        BASH_ENV: /dev/null
+      run: |
+        set -eu
+        umask 077
+        export PATH=/usr/bin:/bin
+        unset CDPATH PYTHONPATH PYTHONHOME
+        outcome=blocked
+        report=''
+        finish() {
+          printf 'decision=%s\n' "$outcome" >> "$GITHUB_OUTPUT"
+          if [[ -f "$report" ]]; then
+            printf 'sarif=%s\n' "$report" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$outcome" == matches ]]; then
+            printf '### Agent Package Firewall\n\nThe bundle matches the signed receipt. No packages were installed from the bundle.\n' >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '### Agent Package Firewall\n\nVerification did not pass. Installation remains blocked.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+        }
+        trap finish EXIT
+        [[ "$RUNNER_OS" == Linux && "$RUNNER_TEMP" == /* ]]
+        [[ "$RUNNER_TEMP" != *$'\n'* && "$RUNNER_TEMP" != *$'\r'* ]]
+        : "${WALL_TENANT:?}" "${WALL_PROJECT:?}" "${WALL_GENERATION:?}" "${WALL_POLICY:?}" "${WALL_PIN:?}"
+        manager="${WALL_MANAGER:-pip}"
+        case "$manager" in pip|uv|npm) ;; *) exit 2 ;; esac
+        scratch="$(mktemp -d -- "$RUNNER_TEMP/pkg-wall.XXXXXXXX")"
+        cd -- "$scratch"
+        report="$scratch/results.sarif"
+        workspace="$(realpath -e -- "$GITHUB_WORKSPACE")"
+        runtime="$(realpath -e -- "${pythonLocation:-/usr}")"
+        [[ "$runtime/" != "$workspace/"* && "$scratch/" != "$workspace/"* ]]
+        clean=(/usr/bin/env -i PATH=/usr/bin:/bin HOME="$scratch" TMPDIR="$scratch"
+               LD_LIBRARY_PATH="$runtime/lib" PIP_CONFIG_FILE=/dev/null)
+        "${clean[@]}" "$runtime/bin/python3.12" -I -m venv "$scratch/venv"
+        python="$scratch/venv/bin/python"
+        "${clean[@]}" "$python" -I -m pip --isolated --disable-pip-version-check install \
+          --no-cache-dir --only-binary=:all: --require-hashes -r "$GITHUB_ACTION_PATH/requirements.txt"
+
+        # Import only the pinned action package. The candidate checkout is data.
+        lib="$scratch/venv/lib/python3.12/site-packages/pkgwall"
+        mkdir -- "$lib"
+        cp -- "$GITHUB_ACTION_PATH"/pkgwall/*.py "$lib/"
+        cat > "$scratch/pkg-wall" <<'PY'
+        import os
+        import sys
+        from pathlib import Path
+        from pkgwall.cli import main
+
+        workspace = Path(os.environ["WORKSPACE"])
+
+        def local(arg):
+            path = Path(arg)
+            if path.is_absolute() or ".." in path.parts or not path.parts:
+                raise SystemExit("Expected a relative workspace path")
+            target = workspace / path
+            if target.resolve() != target or not target.is_relative_to(workspace):
+                raise SystemExit("Indirect input paths are not supported")
+            return target
+
+        folder, receipt = local(sys.argv[3]), local(sys.argv[4])
+        if (folder / "archives").is_symlink():
+            raise SystemExit("Indirect archive directories are not supported")
+        sys.argv[3:5] = [str(folder), str(receipt)]
+        main()
+        PY
+        "${clean[@]}" WORKSPACE="$workspace" WALL_TENANT="$WALL_TENANT" WALL_PROJECT="$WALL_PROJECT" \
+          WALL_GENERATION="$WALL_GENERATION" WALL_POLICY="$WALL_POLICY" WALL_PIN="$WALL_PIN" \
+          "$python" -I -B "$scratch/pkg-wall" check "$manager" \
+          "${WALL_FOLDER:-bundle}" "${WALL_RECEIPT:-receipt.json}" --sarif "$report"
+        [[ -s "$report" ]]
+        outcome=matches

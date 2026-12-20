@@ -1,0 +1,106 @@
+{
+  "cohort": {
+    "distinct_commits": 457,
+    "distinct_lock_digests": 449,
+    "distinct_name_versions": 18993,
+    "formats": {
+      "v2_to_v2": 60,
+      "v2_to_v3": 1,
+      "v3_to_v3": 169
+    },
+    "projects": 23,
+    "shared_name_versions": 2146,
+    "splits": {
+      "holdout": {
+        "changed_name_version_set": 86,
+        "distinct_name_versions": 9668,
+        "projects": 12,
+        "transitions": 120
+      },
+      "train": {
+        "changed_name_version_set": 87,
+        "distinct_name_versions": 11471,
+        "projects": 11,
+        "transitions": 110
+      }
+    },
+    "transitions": 230
+  },
+  "platform": "Windows",
+  "policy_cases": 20,
+  "python": "3.12.16",
+  "splits": {
+    "holdout": {
+      "changes": 120,
+      "missing_archive_evidence": 120,
+      "name_version_sets": {
+        "f1": 0.834951,
+        "fn": 34,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.716667,
+        "tn": 120,
+        "tp": 86
+      },
+      "observations": {
+        "rows": 117128,
+        "unresolved_rows": 13126,
+        "v3_identity_complete": 7
+      },
+      "projects": 12,
+      "read_parse_hash_verify": {
+        "median_ms": 7.2527,
+        "p95_ms": 17.594
+      },
+      "signed_digest": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 120,
+        "tp": 120
+      },
+      "warm": {
+        "median_ms": 0.2343,
+        "p95_ms": 0.4195
+      }
+    },
+    "train": {
+      "changes": 110,
+      "missing_archive_evidence": 110,
+      "name_version_sets": {
+        "f1": 0.883249,
+        "fn": 23,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.790909,
+        "tn": 110,
+        "tp": 87
+      },
+      "observations": {
+        "rows": 151134,
+        "unresolved_rows": 9443,
+        "v3_identity_complete": 3
+      },
+      "projects": 11,
+      "read_parse_hash_verify": {
+        "median_ms": 9.82215,
+        "p95_ms": 27.3321
+      },
+      "signed_digest": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 110,
+        "tp": 110
+      },
+      "warm": {
+        "median_ms": 0.25665,
+        "p95_ms": 0.4305
+      }
+    }
+  }
+}

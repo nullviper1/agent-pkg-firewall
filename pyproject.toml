@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-pkg-firewall"
+version = "0.1.0"
+description = "Bind reviewed dependency locks and exact offline archives to one installation"
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pydantic==2.14.4","cryptography==51.0.1","httpx==0.29.0","fastapi==0.168.3","uvicorn==0.58.0","packaging==26.2"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0","pytest-cov==7.1.0","ruff==0.17.8","bandit==1.9.4","mypy==2.5.0","jsonschema==4.26.0","types-jsonschema==4.26.0.20261006","build==1.6.1","hatchling==1.33.0"]
+
+[project.scripts]
+pkg-wall = "pkgwall.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pkgwall"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","B","I","UP"]
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["pkgwall","scripts","tests"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--strict-markers"

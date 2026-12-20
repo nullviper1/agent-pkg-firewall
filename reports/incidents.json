@@ -1,0 +1,99 @@
+{
+  "historical_locks": {
+    "holdout": {
+      "changed_locks": 120,
+      "in_final_snapshot": 0,
+      "only_in_final_vs_prior": 0,
+      "prior_matches": 0,
+      "with_prior_snapshot": 91572,
+      "within_lock_distinct_coordinates": 93104,
+      "without_prior_snapshot": 1
+    },
+    "train": {
+      "changed_locks": 110,
+      "in_final_snapshot": 0,
+      "within_lock_distinct_coordinates": 119099,
+      "without_prior_snapshot": 110
+    }
+  },
+  "platform": "Windows",
+  "python": "3.12.16",
+  "snapshots": {
+    "2025-06-30": {
+      "commit": "a87844b311506f741f969ac53b1379272eb86329",
+      "distinct_coordinates": 23372,
+      "projected_rows": 23393,
+      "sha256": "4686f8db9cb91f020f34a4c3faf08a89b9df8e84ca541b2e5a00fcc3ee5f0c6f",
+      "unsupported_identity": 21
+    },
+    "2025-12-31": {
+      "commit": "f74a5f6e8da7c98ed09921bda207e9c6296cf151",
+      "distinct_coordinates": 35652,
+      "projected_rows": 35673,
+      "sha256": "0b9cde5d89c1598a5ad82e6fe164aee896161b358345709822aad36f2ee70b53",
+      "unsupported_identity": 21
+    },
+    "2026-06-30": {
+      "commit": "710441bca299763ff436411cca764885c86d4dc3",
+      "distinct_coordinates": 46571,
+      "projected_rows": 46592,
+      "sha256": "13d5884a02d1cb8893232928697c1d12ccf1325a28a14008f44b641c6036f789",
+      "unsupported_identity": 21
+    }
+  },
+  "source": "https://github.com/ossf/malicious-packages",
+  "transitions": {
+    "2025-06-30_to_2025-12-31": {
+      "npm": {
+        "earlier_only_coordinates": 0,
+        "known_at_cutoff": 18495,
+        "later_coordinates": 28022,
+        "lookup_median_us": 4.7,
+        "lookup_p95_us": 8.1,
+        "routing_disagreements": 0,
+        "unknown_at_cutoff": 9527,
+        "unknown_with_earlier_publication_date": 409,
+        "unknown_with_later_publication_date": 9118,
+        "unknown_with_unseen_name": 9301
+      },
+      "pypi": {
+        "earlier_only_coordinates": 0,
+        "known_at_cutoff": 4877,
+        "later_coordinates": 7630,
+        "lookup_median_us": 8.5,
+        "lookup_p95_us": 12.1,
+        "routing_disagreements": 0,
+        "unknown_at_cutoff": 2753,
+        "unknown_with_earlier_publication_date": 1023,
+        "unknown_with_later_publication_date": 1730,
+        "unknown_with_unseen_name": 2538
+      }
+    },
+    "2025-12-31_to_2026-06-30": {
+      "npm": {
+        "earlier_only_coordinates": 1,
+        "known_at_cutoff": 28021,
+        "later_coordinates": 36682,
+        "lookup_median_us": 5.4,
+        "lookup_p95_us": 7.9,
+        "routing_disagreements": 0,
+        "unknown_at_cutoff": 8661,
+        "unknown_with_earlier_publication_date": 275,
+        "unknown_with_later_publication_date": 8386,
+        "unknown_with_unseen_name": 8552
+      },
+      "pypi": {
+        "earlier_only_coordinates": 0,
+        "known_at_cutoff": 7630,
+        "later_coordinates": 9889,
+        "lookup_median_us": 7.1,
+        "lookup_p95_us": 13.2,
+        "routing_disagreements": 0,
+        "unknown_at_cutoff": 2259,
+        "unknown_with_earlier_publication_date": 26,
+        "unknown_with_later_publication_date": 2233,
+        "unknown_with_unseen_name": 2248
+      }
+    }
+  }
+}
