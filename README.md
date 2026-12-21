@@ -144,4 +144,8 @@ Use as a single-host pilot. Each tenant and project has one active review. The A
 
 The wrapper only controls jobs routed through it. Prevent direct package installation with independent CI and egress controls. The worker needs the full pre-resolved local archive set. There is no automatic approval, Internet-facing management plane, highly available database or built-in transparency-log verifier. Start with observation and recovery drills before making this a required check.
 
-[Operator guide](docs/operations.md) · [CI integration](docs/action.md) · [Data provenance](docs/data.md) · [MIT license](LICENSE)
+[Operator guide](docs/operations.md) · [CI integration](docs/action.md) · [Data provenance](docs/data.md) · [PolyForm Noncommercial license](LICENSE)
+
+## Commercial use
+
+The code is free for personal, research, educational and other noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). Using it inside a company, a paid product or a paid service needs a commercial licence: message [@nullviperad](https://x.com/nullviperad) on X. Earlier releases stay under MIT.
