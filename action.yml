@@ -1,5 +1,8 @@
 name: Agent Package Firewall
 description: Compare a local dependency bundle with a signed approval on Ubuntu
+branding:
+  icon: shield
+  color: green
 outputs:
   decision:
     description: Either matches or blocked

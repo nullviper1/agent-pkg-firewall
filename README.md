@@ -73,7 +73,7 @@ Omit the native preparation and run `python -m scripts.smoke` alone to test the 
 Use the [read-only Action](docs/action.md) in a trusted Ubuntu job with Python 3.12, protected verification settings and the prepared bundle and receipt. Pin a reviewed full commit for deployment. The release shorthand is shown here.
 
 ~~~yaml
-- uses: nullviper1/agent-pkg-firewall@v0.1.0
+- uses: nullviper1/agent-pkg-firewall@v0.1.1
 ~~~
 
 `pkg-wall check pip bundle receipt.json --sarif results.sarif` exits nonzero on a mismatch. A match only proves the signed plan and local expiry. Enforce live revocation and single use with `pkg-wall install` at the install boundary. Do not give an untrusted pull request the installer identity or a fallback job.
