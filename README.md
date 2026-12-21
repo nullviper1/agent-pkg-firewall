@@ -1,5 +1,7 @@
 # Agent Package Firewall
 
+[![CI](https://github.com/nullviper1/agent-pkg-firewall/actions/workflows/ci.yml/badge.svg)](https://github.com/nullviper1/agent-pkg-firewall/actions/workflows/ci.yml)
+
 A reviewer approves a dependency change. A later commit regenerates the lockfile. The build still has valid hashes, but whose approval covers those bytes?
 
 This project binds one review to one offline install across pip, uv pip and npm ci. Use it on a controlled CI runner where an assistant or contributor can propose dependencies and a separate team owns the evidence and installation policy. The gate does not infer who wrote a change.
@@ -12,6 +14,10 @@ Expired expired risk 40
 ~~~
 
 The demo generates a disposable Ed25519 key, signs a digest and checks it against a second lock and an expired clock. See [the benchmark](reports/benchmark.json), [the sample SARIF](reports/example.sarif) and [the local HTML summary](reports/review.html).
+
+![pkg-wall demo output: reviewed matches, changed lockfile reports drift, expired approval is refused](docs/demo.png)
+
+*Drawn from the real output of `pkg-wall demo`.*
 
 ## What the check adds
 
